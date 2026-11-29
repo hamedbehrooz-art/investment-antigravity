@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "exported_at": "2026-11-29T16:02:42+03:30",
+  "exported_at": "2026-11-29T16:16:04+03:30",
   "metrics": {
     "computed_by": "python",
     "total_tasks": 21,
     "done_count": 4,
     "completion_pct": 19.05,
-    "pending_approval_count": 2,
+    "pending_approval_count": 4,
     "in_progress_count": 0,
     "blocked_count": 0,
     "p0_count": 14,
     "high_or_critical_risks": 7,
     "by_status": {
       "done": 4,
-      "pending_approval": 2,
-      "backlog": 15
+      "pending_approval": 4,
+      "backlog": 13
     },
     "by_priority": {
       "P0": 14,
@@ -42,7 +42,7 @@
         "phase_id": "P1",
         "total": 4,
         "done": 0,
-        "pending_approval": 2,
+        "pending_approval": 4,
         "in_progress": 0,
         "blocked": 0,
         "completion_pct": 0.0,
@@ -186,10 +186,10 @@
         "T-003"
       ],
       "acceptance_criteria": "گزارش فنی مستند از ساختار داده، محدودیت‌ها و روش پیشنهادی دریافت بدون دور زدن کنترل‌های امنیتی.",
-      "controller_notes": "آدرس معرفی‌شده: https://rahavard365.com/",
+      "controller_notes": "گزارش ارزیابی در docs/phase1/T101_RAHAVARD365_ASSESSMENT.md آماده تایید است: بدون Public API؛ پیشنهاد مسیر ترکیبی کدال/TSETMC (اصلی) + Dropzone/Export ره‌آورد (راستی‌آزمایی).",
       "approval_status": "pending",
       "created_at": "2026-11-29T14:20:26+03:30",
-      "updated_at": "2026-11-29T14:20:26+03:30"
+      "updated_at": "2026-11-29T16:16:04+03:30"
     },
     {
       "id": "T-102",
@@ -204,10 +204,10 @@
         "T-003"
       ],
       "acceptance_criteria": "گزارش امکان‌سنجی فنی و امنیتی شامل محدودیت‌های واقعی و مسیر پیشنهادی.",
-      "controller_notes": "آدرس معرفی‌شده: https://login.emofid.com/Login",
+      "controller_notes": "گزارش در docs/phase1/T102_MOFID_ASSESSMENT.md آماده تایید است: بدون Public API؛ ربات سرخطی پیش‌گشایش طبق قانون سازمان بورس غیرقانونی است؛ پیشنهاد تفکیک Read-Only پرتفوی + Trade Copilot.",
       "approval_status": "pending",
       "created_at": "2026-11-29T14:20:26+03:30",
-      "updated_at": "2026-11-29T14:20:26+03:30"
+      "updated_at": "2026-11-29T16:16:04+03:30"
     },
     {
       "id": "T-103",
@@ -216,17 +216,17 @@
       "phase_id": "P1",
       "module": "Core Database",
       "priority": "P0",
-      "status": "backlog",
+      "status": "pending_approval",
       "risk_level": "medium",
       "dependencies": [
         "T-101",
         "T-102"
       ],
       "acceptance_criteria": "سند ERD، اسکریپت Migration و تایید کنترل‌گر روی انعطاف‌پذیری و مقیاس‌پذیری Schema.",
-      "controller_notes": "",
-      "approval_status": "not_requested",
+      "controller_notes": "ADR در docs/phase1/T103_DATABASE_ARCHITECTURE_ADR.md و بنچمارک Python در scripts/db_sizing_analysis.py آماده تایید است: معماری دو-لایه SQLite WAL (قابل ارتقا به PostgreSQL) + DuckDB 2.0/Parquet ZSTD (4.07x فشرده‌تر) + Bitemporal ضد Look-Ahead Bias.",
+      "approval_status": "pending",
       "created_at": "2026-11-29T14:20:26+03:30",
-      "updated_at": "2026-11-29T14:20:26+03:30"
+      "updated_at": "2026-11-29T16:16:04+03:30"
     },
     {
       "id": "T-104",
@@ -235,16 +235,16 @@
       "phase_id": "P1",
       "module": "Realtime Reporting",
       "priority": "P1",
-      "status": "backlog",
+      "status": "pending_approval",
       "risk_level": "low",
       "dependencies": [
         "T-003"
       ],
       "acceptance_criteria": "مشخص شدن کانال تاییدشده توسط کنترل‌گر و ساختار پیام‌های Realtime.",
-      "controller_notes": "الزام کاربر: پس از هر انجام کار بلافاصله از طریق Realtime مطلع شود.",
-      "approval_status": "not_requested",
+      "controller_notes": "ADR در docs/phase1/T104_REALTIME_NOTIFICATION_ADR.md آماده تایید است: Transactional Outbox + WebSocket/Desktop محلی + پیام‌رسان بله (بدون فیلتر در ایران) + Failover ایمیل/تلگرام.",
+      "approval_status": "pending",
       "created_at": "2026-11-29T14:20:26+03:30",
-      "updated_at": "2026-11-29T14:20:26+03:30"
+      "updated_at": "2026-11-29T16:16:04+03:30"
     },
     {
       "id": "T-201",
@@ -461,10 +461,10 @@
         "T-402"
       ],
       "acceptance_criteria": "سند تصمیم معماری (ADR) تاییدشده توسط کنترل‌گر درباره دامنه مجاز و امن اجرای خودکار.",
-      "controller_notes": "بسیار پرریسک: بدون تست Paper Trading و تایید صریح کنترل‌گر، اتصال به پول واقعی انجام نمی‌شود.",
+      "controller_notes": "به‌روزرسانی فاز ۱: مفید API عمومی ندارد و ربات سرخطی پیش‌گشایش ممنوع است؛ فقط در صورت دسترسی به API رسمی مجاز کارگزاری با Kill-Switch قابل اجراست.",
       "approval_status": "not_requested",
       "created_at": "2026-11-29T14:20:26+03:30",
-      "updated_at": "2026-11-29T14:20:26+03:30"
+      "updated_at": "2026-11-29T16:16:04+03:30"
     },
     {
       "id": "T-602",
