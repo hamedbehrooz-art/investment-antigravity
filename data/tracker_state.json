@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "exported_at": "2026-11-29T14:20:26+03:30",
+  "exported_at": "2026-11-29T15:28:30+03:30",
   "metrics": {
     "computed_by": "python",
     "total_tasks": 21,
-    "done_count": 2,
-    "completion_pct": 9.52,
-    "pending_approval_count": 4,
+    "done_count": 3,
+    "completion_pct": 14.29,
+    "pending_approval_count": 3,
     "in_progress_count": 0,
     "blocked_count": 0,
     "p0_count": 14,
     "high_or_critical_risks": 7,
     "by_status": {
-      "done": 2,
-      "pending_approval": 4,
+      "done": 3,
+      "pending_approval": 3,
       "backlog": 15
     },
     "by_priority": {
@@ -31,11 +31,11 @@
       "P0": {
         "phase_id": "P0",
         "total": 4,
-        "done": 2,
-        "pending_approval": 2,
+        "done": 3,
+        "pending_approval": 1,
         "in_progress": 0,
         "blocked": 0,
-        "completion_pct": 50.0,
+        "completion_pct": 75.0,
         "computed_status": "pending_approval"
       },
       "P1": {
@@ -142,17 +142,17 @@
       "phase_id": "P0",
       "module": "PM Hub",
       "priority": "P0",
-      "status": "pending_approval",
+      "status": "done",
       "risk_level": "low",
       "dependencies": [
         "T-001",
         "T-002"
       ],
       "acceptance_criteria": "اجرای موفق سرور محلی، پاس شدن تمام تست‌های Python و تایید کنترل‌گر روی رابط کاربری.",
-      "controller_notes": "پس از مشاهده رابط کاربری و بررسی عملکرد، توسط کنترل‌گر تایید نهایی شود.",
-      "approval_status": "pending",
+      "controller_notes": "تایید کنترل‌گر جهت تکمیل فاز ۰ (پورت پیش‌فرض 8795)",
+      "approval_status": "approved",
       "created_at": "2026-11-29T14:20:26+03:30",
-      "updated_at": "2026-11-29T14:20:26+03:30"
+      "updated_at": "2026-11-29T15:28:30+03:30"
     },
     {
       "id": "T-004",
