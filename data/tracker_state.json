@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "exported_at": "2026-11-29T15:28:30+03:30",
+  "exported_at": "2026-11-29T16:02:42+03:30",
   "metrics": {
     "computed_by": "python",
     "total_tasks": 21,
-    "done_count": 3,
-    "completion_pct": 14.29,
-    "pending_approval_count": 3,
+    "done_count": 4,
+    "completion_pct": 19.05,
+    "pending_approval_count": 2,
     "in_progress_count": 0,
     "blocked_count": 0,
     "p0_count": 14,
     "high_or_critical_risks": 7,
     "by_status": {
-      "done": 3,
-      "pending_approval": 3,
+      "done": 4,
+      "pending_approval": 2,
       "backlog": 15
     },
     "by_priority": {
@@ -31,12 +31,12 @@
       "P0": {
         "phase_id": "P0",
         "total": 4,
-        "done": 3,
-        "pending_approval": 1,
+        "done": 4,
+        "pending_approval": 0,
         "in_progress": 0,
         "blocked": 0,
-        "completion_pct": 75.0,
-        "computed_status": "pending_approval"
+        "completion_pct": 100.0,
+        "computed_status": "done"
       },
       "P1": {
         "phase_id": "P1",
@@ -161,17 +161,17 @@
       "phase_id": "P0",
       "module": "DevOps & Git",
       "priority": "P0",
-      "status": "pending_approval",
+      "status": "done",
       "risk_level": "low",
       "dependencies": [
         "T-002",
         "T-003"
       ],
       "acceptance_criteria": "ریپازیتوری Private روی GitHub ساخته شده، دسترسی تایید شده و شاخه main همگام شود.",
-      "controller_notes": "ابزار gh روی سیستم نصب نیست؛ نیازمند دریافت آدرس ریپازیتوری Private از کنترل‌گر.",
-      "approval_status": "pending",
+      "controller_notes": "تایید و راستی‌آزمایی اتصال origin/main روی GitHub Private",
+      "approval_status": "approved",
       "created_at": "2026-11-29T14:20:26+03:30",
-      "updated_at": "2026-11-29T14:20:26+03:30"
+      "updated_at": "2026-11-29T16:02:41+03:30"
     },
     {
       "id": "T-101",
