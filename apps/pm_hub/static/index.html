@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>investment-antigravity | مرکز کنترل تعاملی PM Hub</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">PM</div>
+        <div>
+          <h1 id="project-title">مرکز کنترل تعاملی مدیریت پروژه (PM Hub)</h1>
+          <div class="subtitle">
+            <span>investment-antigravity</span>
+            <span class="dot">•</span>
+            <span id="project-market">بورس اوراق بهادار تهران و کدال</span>
+            <span class="dot">•</span>
+            <span class="badge-python">محاسبات KPI: Python</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-new-task" class="btn btn-primary">+ تسک جدید</button>
+        <button id="btn-export-md" class="btn btn-secondary">خروجی گزارش MD</button>
+        <button id="btn-refresh" class="btn btn-secondary">به‌روزرسانی</button>
+        <button id="btn-theme" class="btn btn-ghost" title="تغییر تم">تغییر تم</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" id="kpi-grid" aria-label="شاخص‌های کلیدی پروژه"></section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="flowchart" role="tab">۱. Flowchart تعاملی</button>
+      <button class="tab-btn" data-tab="workflow" role="tab">
+        ۲. Workflow و صف تایید کنترل‌گر
+        <span id="approval-badge" class="pill pill-warn">0</span>
+      </button>
+      <button class="tab-btn" data-tab="tracker" role="tab">۳. Tracker اولویت‌بندی‌شده</button>
+      <button class="tab-btn" data-tab="audit" role="tab">۴. تاریخچه تغییرات و قوانین</button>
+    </nav>
+
+    <main class="content">
+      <!-- TAB 1: INTERACTIVE FLOWCHART -->
+      <section id="tab-flowchart" class="tab-panel active">
+        <div class="panel-toolbar">
+          <div class="segmented" id="graph-switcher">
+            <button class="seg-btn active" data-graph="project_phases">فلوچارت فازهای پروژه (۰ تا ۶)</button>
+            <button class="seg-btn" data-graph="system_architecture">فلوچارت معماری سیستم (دیتابیس‌محور)</button>
+          </div>
+          <div class="zoom-controls">
+            <button id="btn-zoom-in" class="btn btn-sm btn-secondary">بزرگ‌نمایی +</button>
+            <button id="btn-zoom-out" class="btn btn-sm btn-secondary">کوچک‌نمایی -</button>
+            <button id="btn-zoom-reset" class="btn btn-sm btn-secondary">نمای کامل</button>
+          </div>
+        </div>
+
+        <p class="graph-desc" id="graph-desc"></p>
+
+        <div class="flowchart-layout">
+          <div class="canvas-wrapper" id="canvas-wrapper">
+            <svg id="flowchart-svg" class="flowchart-svg" aria-label="نمودار تعاملی"></svg>
+            <div class="canvas-hint">برای جابه‌جایی بکشید (Drag) • اسکرول برای زوم • روی هر گره کلیک کنید</div>
+          </div>
+
+          <aside class="inspector-card" id="node-inspector">
+            <h3>جزئیات گره انتخاب‌شده</h3>
+            <p class="muted">روی یکی از گره‌های فلوچارت کلیک کنید تا ورودی‌ها، خروجی‌ها، سطح ریسک و تسک‌های مرتبط نمایش داده شود.</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 2: INTERACTIVE WORKFLOW & CONTROLLER APPROVAL QUEUE -->
+      <section id="tab-workflow" class="tab-panel">
+        <div class="section-header">
+          <div>
+            <h2>چرخه عمر استاندارد تسک‌ها (Workflow Pipeline)</h2>
+            <p class="muted">روی هر مرحله کلیک کنید تا تسک‌های آن مرحله فیلتر شوند.</p>
+          </div>
+          <button id="btn-clear-stage" class="btn btn-sm btn-secondary">نمایش همه مراحل</button>
+        </div>
+
+        <div class="workflow-pipeline" id="workflow-pipeline"></div>
+
+        <div class="workflow-split">
+          <div class="card">
+            <div class="card-header">
+              <h3>صف تایید کنترل‌گر (Controller Approval Queue)</h3>
+              <span class="muted" id="approval-queue-count"></span>
+            </div>
+            <div id="approval-queue-list" class="stack-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 id="stage-tasks-title">تسک‌های مرحله انتخاب‌شده</h3>
+              <span class="muted" id="stage-tasks-count"></span>
+            </div>
+            <div id="stage-tasks-list" class="stack-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: PRIORITIZED TRACKER -->
+      <section id="tab-tracker" class="tab-panel">
+        <div class="tracker-controls">
+          <input type="search" id="filter-search" class="input" placeholder="جستجو در عنوان، شناسه، ماژول یا شرح..." />
+          <select id="filter-phase" class="select"><option value="">همه فازها</option></select>
+          <select id="filter-priority" class="select"><option value="">همه اولویت‌ها</option></select>
+          <select id="filter-status" class="select"><option value="">همه وضعیت‌ها</option></select>
+          <select id="filter-risk" class="select"><option value="">همه سطوح ریسک</option></select>
+
+          <div class="segmented" id="tracker-view-switch">
+            <button class="seg-btn active" data-view="table">نمای جدول</button>
+            <button class="seg-btn" data-view="kanban">نمای کانبان</button>
+          </div>
+        </div>
+
+        <div id="tracker-table-view" class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>شناسه</th>
+                <th>فاز</th>
+                <th>عنوان و ماژول</th>
+                <th>اولویت</th>
+                <th>وضعیت</th>
+                <th>ریسک</th>
+                <th>وابستگی</th>
+                <th>عملیات</th>
+              </tr>
+            </thead>
+            <tbody id="tracker-tbody"></tbody>
+          </table>
+        </div>
+
+        <div id="tracker-kanban-view" class="kanban-board hidden"></div>
+      </section>
+
+      <!-- TAB 4: AUDIT LOG & GOVERNANCE -->
+      <section id="tab-audit" class="tab-panel">
+        <div class="audit-grid">
+          <div class="card">
+            <div class="card-header">
+              <h3>تاریخچه تغییرات و تصمیم‌ها (Audit Log)</h3>
+              <span class="muted">ثبت خودکار در SQLite و اسنپ‌شات Git</span>
+            </div>
+            <div id="audit-log-list" class="audit-list"></div>
+          </div>
+
+          <div class="stack-col">
+            <div class="card">
+              <div class="card-header">
+                <h3>قوانین دائمی حاکمیت پروژه (AGENTS.md)</h3>
+              </div>
+              <div id="governance-rules-list" class="rules-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>منابع و سامانه‌های هدف ثبت‌شده</h3>
+              </div>
+              <div id="sources-list" class="rules-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- TASK CREATE / EDIT MODAL -->
+  <div id="task-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">ایجاد تسک جدید</h3>
+        <button id="btn-close-modal" class="btn btn-ghost btn-sm">✕</button>
+      </div>
+      <form id="task-form" class="form-grid">
+        <input type="hidden" id="field-id" />
+
+        <label class="field span-2">
+          <span>عنوان تسک *</span>
+          <input type="text" id="field-title" class="input" required />
+        </label>
+
+        <label class="field">
+          <span>فاز پروژه</span>
+          <select id="field-phase" class="select"></select>
+        </label>
+
+        <label class="field">
+          <span>ماژول</span>
+          <input type="text" id="field-module" class="input" placeholder="مثلاً Core Database" />
+        </label>
+
+        <label class="field">
+          <span>اولویت</span>
+          <select id="field-priority" class="select"></select>
+        </label>
+
+        <label class="field">
+          <span>وضعیت</span>
+          <select id="field-status" class="select"></select>
+        </label>
+
+        <label class="field">
+          <span>سطح ریسک</span>
+          <select id="field-risk" class="select"></select>
+        </label>
+
+        <label class="field">
+          <span>وابستگی‌ها (با کاما جدا کنید، مثلاً T-003, T-101)</span>
+          <input type="text" id="field-deps" class="input" dir="ltr" />
+        </label>
+
+        <label class="field span-2">
+          <span>شرح فنی و جزئیات</span>
+          <textarea id="field-description" class="textarea" rows="3"></textarea>
+        </label>
+
+        <label class="field span-2">
+          <span>معیار پذیرش (Acceptance Criteria)</span>
+          <textarea id="field-acceptance" class="textarea" rows="2"></textarea>
+        </label>
+
+        <label class="field span-2">
+          <span>یادداشت کنترل‌گر (Controller Notes)</span>
+          <textarea id="field-notes" class="textarea" rows="2"></textarea>
+        </label>
+
+        <div class="modal-footer span-2">
+          <button type="button" id="btn-delete-task" class="btn btn-danger hidden">حذف تسک</button>
+          <div class="footer-right">
+            <button type="button" id="btn-cancel-modal" class="btn btn-secondary">انصراف</button>
+            <button type="submit" class="btn btn-primary">ذخیره تغییرات</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

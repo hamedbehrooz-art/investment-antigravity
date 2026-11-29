@@ -1,0 +1,489 @@
+{
+  "schema_version": 1,
+  "exported_at": "2026-11-29T14:20:26+03:30",
+  "metrics": {
+    "computed_by": "python",
+    "total_tasks": 21,
+    "done_count": 2,
+    "completion_pct": 9.52,
+    "pending_approval_count": 4,
+    "in_progress_count": 0,
+    "blocked_count": 0,
+    "p0_count": 14,
+    "high_or_critical_risks": 7,
+    "by_status": {
+      "done": 2,
+      "pending_approval": 4,
+      "backlog": 15
+    },
+    "by_priority": {
+      "P0": 14,
+      "P1": 5,
+      "P2": 2
+    },
+    "by_risk": {
+      "low": 6,
+      "high": 5,
+      "medium": 8,
+      "critical": 2
+    },
+    "by_phase": {
+      "P0": {
+        "phase_id": "P0",
+        "total": 4,
+        "done": 2,
+        "pending_approval": 2,
+        "in_progress": 0,
+        "blocked": 0,
+        "completion_pct": 50.0,
+        "computed_status": "pending_approval"
+      },
+      "P1": {
+        "phase_id": "P1",
+        "total": 4,
+        "done": 0,
+        "pending_approval": 2,
+        "in_progress": 0,
+        "blocked": 0,
+        "completion_pct": 0.0,
+        "computed_status": "pending_approval"
+      },
+      "P2": {
+        "phase_id": "P2",
+        "total": 2,
+        "done": 0,
+        "pending_approval": 0,
+        "in_progress": 0,
+        "blocked": 0,
+        "completion_pct": 0.0,
+        "computed_status": "backlog"
+      },
+      "P3": {
+        "phase_id": "P3",
+        "total": 3,
+        "done": 0,
+        "pending_approval": 0,
+        "in_progress": 0,
+        "blocked": 0,
+        "completion_pct": 0.0,
+        "computed_status": "backlog"
+      },
+      "P4": {
+        "phase_id": "P4",
+        "total": 3,
+        "done": 0,
+        "pending_approval": 0,
+        "in_progress": 0,
+        "blocked": 0,
+        "completion_pct": 0.0,
+        "computed_status": "backlog"
+      },
+      "P5": {
+        "phase_id": "P5",
+        "total": 3,
+        "done": 0,
+        "pending_approval": 0,
+        "in_progress": 0,
+        "blocked": 0,
+        "completion_pct": 0.0,
+        "computed_status": "backlog"
+      },
+      "P6": {
+        "phase_id": "P6",
+        "total": 2,
+        "done": 0,
+        "pending_approval": 0,
+        "in_progress": 0,
+        "blocked": 0,
+        "completion_pct": 0.0,
+        "computed_status": "backlog"
+      }
+    }
+  },
+  "tasks": [
+    {
+      "id": "T-001",
+      "title": "ثبت قوانین دائمی حاکمیت پروژه در AGENTS.md",
+      "description": "تدوین و تثبیت ۶ قانون دائمی پروژه شامل لحن حرفه‌ای، صراحت در عدم اطلاع، منع عددسازی، الزام محاسبه در Python، نقش PM و کنترل‌گری کاربر، و ابزارهای اختصاصی Interactive.",
+      "phase_id": "P0",
+      "module": "Governance",
+      "priority": "P0",
+      "status": "done",
+      "risk_level": "low",
+      "dependencies": [],
+      "acceptance_criteria": "فایل AGENTS.md در ریشه پروژه ایجاد شده و مورد تایید کاربر باشد.",
+      "controller_notes": "تایید شده توسط کنترل‌گر در آغاز پروژه.",
+      "approval_status": "approved",
+      "created_at": "2026-11-29T14:20:26+03:30",
+      "updated_at": "2026-11-29T14:20:26+03:30"
+    },
+    {
+      "id": "T-002",
+      "title": "ایجاد ساختار استاندارد Git و مستند GIT_WORKFLOW",
+      "description": "ایجاد .gitignore امنیتی (محافظت از .env و کلیدها)، .env.example، README.md و راهنمای استاندارد شاخه‌بندی و Conventional Commits.",
+      "phase_id": "P0",
+      "module": "DevOps & Git",
+      "priority": "P0",
+      "status": "done",
+      "risk_level": "low",
+      "dependencies": [
+        "T-001"
+      ],
+      "acceptance_criteria": "مخزن Git محلی با شاخه main ایجاد شده و هیچ فایل محرمانه‌ای در آن قابل ثبت نباشد.",
+      "controller_notes": "",
+      "approval_status": "approved",
+      "created_at": "2026-11-29T14:20:26+03:30",
+      "updated_at": "2026-11-29T14:20:26+03:30"
+    },
+    {
+      "id": "T-003",
+      "title": "ساخت کنترل‌پنل تعاملی مدیریت پروژه (PM Hub)",
+      "description": "پیاده‌سازی وب‌اپلیکیشن محلی اختصاصی با Python + SQLite شامل Flowchart تعاملی (فازها و معماری)، Workflow با صف تایید کنترل‌گر، Tracker اولویت‌بندی‌شده (جدول و کانبان)، محاسبه KPIها با Python و Audit Log.",
+      "phase_id": "P0",
+      "module": "PM Hub",
+      "priority": "P0",
+      "status": "pending_approval",
+      "risk_level": "low",
+      "dependencies": [
+        "T-001",
+        "T-002"
+      ],
+      "acceptance_criteria": "اجرای موفق سرور محلی، پاس شدن تمام تست‌های Python و تایید کنترل‌گر روی رابط کاربری.",
+      "controller_notes": "پس از مشاهده رابط کاربری و بررسی عملکرد، توسط کنترل‌گر تایید نهایی شود.",
+      "approval_status": "pending",
+      "created_at": "2026-11-29T14:20:26+03:30",
+      "updated_at": "2026-11-29T14:20:26+03:30"
+    },
+    {
+      "id": "T-004",
+      "title": "اتصال مخزن محلی به ریپازیتوری Private در GitHub",
+      "description": "تنظیم remote origin روی ریپازیتوری Private کاربر در GitHub و ثبت اولین Push استاندارد فاز ۰.",
+      "phase_id": "P0",
+      "module": "DevOps & Git",
+      "priority": "P0",
+      "status": "pending_approval",
+      "risk_level": "low",
+      "dependencies": [
+        "T-002",
+        "T-003"
+      ],
+      "acceptance_criteria": "ریپازیتوری Private روی GitHub ساخته شده، دسترسی تایید شده و شاخه main همگام شود.",
+      "controller_notes": "ابزار gh روی سیستم نصب نیست؛ نیازمند دریافت آدرس ریپازیتوری Private از کنترل‌گر.",
+      "approval_status": "pending",
+      "created_at": "2026-11-29T14:20:26+03:30",
+      "updated_at": "2026-11-29T14:20:26+03:30"
+    },
+    {
+      "id": "T-101",
+      "title": "ارزیابی فنی و امنیتی وب‌سایت رهآورد ۳۶۵ (rahavard365.com)",
+      "description": "بررسی ساختار صفحات، نوع داده‌های قابل دریافت (صورت مالی، گزارش ماهانه، کدال، قیمت، اخبار)، نوع احراز هویت، وجود CAPTCHA یا Rate Limit و تعیین روش مجاز و پایدار دریافت داده.",
+      "phase_id": "P1",
+      "module": "Data Sources",
+      "priority": "P0",
+      "status": "pending_approval",
+      "risk_level": "high",
+      "dependencies": [
+        "T-003"
+      ],
+      "acceptance_criteria": "گزارش فنی مستند از ساختار داده، محدودیت‌ها و روش پیشنهادی دریافت بدون دور زدن کنترل‌های امنیتی.",
+      "controller_notes": "آدرس معرفی‌شده: https://rahavard365.com/",
+      "approval_status": "pending",
+      "created_at": "2026-11-29T14:20:26+03:30",
+      "updated_at": "2026-11-29T14:20:26+03:30"
+    },
+    {
+      "id": "T-102",
+      "title": "ارزیابی فنی و امنیتی کارگزاری مفید (login.emofid.com)",
+      "description": "بررسی ساختار بخش معاملات/پرتفوی مفید، وجود یا عدم وجود API رسمی، مکانیزم‌های ورود (CAPTCHA/OTP) و تفکیک بخش دریافت داده از بخش اجرای سفارش.",
+      "phase_id": "P1",
+      "module": "Broker & Data",
+      "priority": "P0",
+      "status": "pending_approval",
+      "risk_level": "high",
+      "dependencies": [
+        "T-003"
+      ],
+      "acceptance_criteria": "گزارش امکان‌سنجی فنی و امنیتی شامل محدودیت‌های واقعی و مسیر پیشنهادی.",
+      "controller_notes": "آدرس معرفی‌شده: https://login.emofid.com/Login",
+      "approval_status": "pending",
+      "created_at": "2026-11-29T14:20:26+03:30",
+      "updated_at": "2026-11-29T14:20:26+03:30"
+    },
+    {
+      "id": "T-103",
+      "title": "طراحی معماری دیتابیس پویا و مقیاس‌پذیر (قلب سیستم)",
+      "description": "انتخاب موتور دیتابیس (PostgreSQL یا معماری SQLAlchemy با قابلیت Migration) و طراحی جداول نرمال و تاریخ‌دار برای نمادها، گزارش‌های ماهانه، صورت‌های مالی، قیمت‌ها، اخبار، متغیرهای کلان، مدل‌های شبیه‌سازی، ریسک و لاگ معاملات.",
+      "phase_id": "P1",
+      "module": "Core Database",
+      "priority": "P0",
+      "status": "backlog",
+      "risk_level": "medium",
+      "dependencies": [
+        "T-101",
+        "T-102"
+      ],
+      "acceptance_criteria": "سند ERD، اسکریپت Migration و تایید کنترل‌گر روی انعطاف‌پذیری و مقیاس‌پذیری Schema.",
+      "controller_notes": "",
+      "approval_status": "not_requested",
+      "created_at": "2026-11-29T14:20:26+03:30",
+      "updated_at": "2026-11-29T14:20:26+03:30"
+    },
+    {
+      "id": "T-104",
+      "title": "طراحی معماری گزارش‌دهی و اطلاع‌رسانی لحظه‌ای (Realtime Notification)",
+      "description": "تعیین کانال اطلاع‌رسانی فوری (مثلاً ربات تلگرام، پیام‌رسان، Webhook یا اعلان دسکتاپ) و تعریف استاندارد رویدادها (پس از هر اجرا، خطا، تغییر ریسک یا سیگنال).",
+      "phase_id": "P1",
+      "module": "Realtime Reporting",
+      "priority": "P1",
+      "status": "backlog",
+      "risk_level": "low",
+      "dependencies": [
+        "T-003"
+      ],
+      "acceptance_criteria": "مشخص شدن کانال تاییدشده توسط کنترل‌گر و ساختار پیام‌های Realtime.",
+      "controller_notes": "الزام کاربر: پس از هر انجام کار بلافاصله از طریق Realtime مطلع شود.",
+      "approval_status": "not_requested",
+      "created_at": "2026-11-29T14:20:26+03:30",
+      "updated_at": "2026-11-29T14:20:26+03:30"
+    },
+    {
+      "id": "T-201",
+      "title": "ساخت پایپ‌لاین ETL دریافت داده‌های مالی، ماهانه و قیمتی",
+      "description": "پیاده‌سازی جمع‌آوری زمان‌بندی‌شده و قابل‌توسعه از منابع تاییدشده (رهآورد ۳۶۵ / مفید / کدال) و ثبت نسخه‌دار در دیتابیس مرکزی.",
+      "phase_id": "P2",
+      "module": "ETL Pipeline",
+      "priority": "P0",
+      "status": "backlog",
+      "risk_level": "high",
+      "dependencies": [
+        "T-103"
+      ],
+      "acceptance_criteria": "ذخیره‌سازی بدون خطای نمادهای پایلوت همراه با لاگ کامل دریافت و مدیریت خطا.",
+      "controller_notes": "",
+      "approval_status": "not_requested",
+      "created_at": "2026-11-29T14:20:26+03:30",
+      "updated_at": "2026-11-29T14:20:26+03:30"
+    },
+    {
+      "id": "T-202",
+      "title": "استانداردسازی تقویم شمسی، تعدیل قیمت و کنترل کیفیت داده (Data Quality)",
+      "description": "تبدیل دقیق تاریخ‌های شمسی/میلادی، ثبت تاریخچه افزایش سرمایه و سود نقدی، و گزارش خودکار داده‌های ناموجود (Missing Data) بدون پر کردن حدسی.",
+      "phase_id": "P2",
+      "module": "Data Quality",
+      "priority": "P0",
+      "status": "backlog",
+      "risk_level": "medium",
+      "dependencies": [
+        "T-201"
+      ],
+      "acceptance_criteria": "تست‌های واحد Python برای صحت داده‌ها و گزارش شفاف Missing Data.",
+      "controller_notes": "",
+      "approval_status": "not_requested",
+      "created_at": "2026-11-29T14:20:26+03:30",
+      "updated_at": "2026-11-29T14:20:26+03:30"
+    },
+    {
+      "id": "T-301",
+      "title": "پیاده‌سازی مدل‌های تخمین سودآوری ماهانه و ارزش‌گذاری در Python",
+      "description": "طراحی و کدنویسی مدل‌های تحلیلی متعدد متناسب با بورس ایران (تخمین فروش ماهانه، حاشیه سود، P/E تحلیلی آینده‌نگر، DCF تعدیل‌شده، DDM و NAV) کاملاً در محیط Python.",
+      "phase_id": "P3",
+      "module": "Valuation Engine",
+      "priority": "P0",
+      "status": "backlog",
+      "risk_level": "medium",
+      "dependencies": [
+        "T-202"
+      ],
+      "acceptance_criteria": "محاسبه دقیق و تکرارپذیر ارزش ذاتی و سود برآوردی ماهانه بدون عددسازی.",
+      "controller_notes": "",
+      "approval_status": "not_requested",
+      "created_at": "2026-11-29T14:20:26+03:30",
+      "updated_at": "2026-11-29T14:20:26+03:30"
+    },
+    {
+      "id": "T-302",
+      "title": "ساخت آزمایشگاه شبیه‌سازی و Backtesting برای انتخاب بهترین مدل",
+      "description": "شبیه‌سازی مدل‌های مختلف ارزش‌گذاری روی داده‌های تاریخی واقعی دیتابیس و مقایسه عددی خطای پیش‌بینی و بازدهی برای انتخاب مدل بهینه.",
+      "phase_id": "P3",
+      "module": "Simulation Lab",
+      "priority": "P0",
+      "status": "backlog",
+      "risk_level": "medium",
+      "dependencies": [
+        "T-301"
+      ],
+      "acceptance_criteria": "گزارش مقایسه عددی مدل‌ها مبتنی بر اجرای واقعی Python روی داده‌های تاریخی.",
+      "controller_notes": "",
+      "approval_status": "not_requested",
+      "created_at": "2026-11-29T14:20:26+03:30",
+      "updated_at": "2026-11-29T14:20:26+03:30"
+    },
+    {
+      "id": "T-303",
+      "title": "ساخت موتور جمع‌بندی و رتبه‌بندی چندمعیاره سهام",
+      "description": "ایجاد داشبورد تعاملی مقایسه چند سهم و رتبه‌بندی شفاف با نمایش دلیل عددی رتبه هر سهم.",
+      "phase_id": "P3",
+      "module": "Ranking Engine",
+      "priority": "P1",
+      "status": "backlog",
+      "risk_level": "medium",
+      "dependencies": [
+        "T-302"
+      ],
+      "acceptance_criteria": "امکان مقایسه هم‌زمان چند نماد با امتیازدهی شفاف و قابل ردیابی به داده خام.",
+      "controller_notes": "",
+      "approval_status": "not_requested",
+      "created_at": "2026-11-29T14:20:26+03:30",
+      "updated_at": "2026-11-29T14:20:26+03:30"
+    },
+    {
+      "id": "T-401",
+      "title": "طراحی و پیاده‌سازی ماژول مستقل مدیریت ریسک و سرمایه",
+      "description": "موتور کاملاً جدا از انتخاب سهم برای تعیین اندازه پوزیشن (Position Sizing)، سقف ریسک هر سهم/صنعت/پرتفوی، حد ضرر و کنترل افت سرمایه (Drawdown).",
+      "phase_id": "P4",
+      "module": "Independent Risk",
+      "priority": "P0",
+      "status": "backlog",
+      "risk_level": "high",
+      "dependencies": [
+        "T-103"
+      ],
+      "acceptance_criteria": "ماژول ریسک بتواند به‌صورت مستقل سفارش‌های ناقض قوانین سرمایه را وتو (Reject) کند.",
+      "controller_notes": "",
+      "approval_status": "not_requested",
+      "created_at": "2026-11-29T14:20:26+03:30",
+      "updated_at": "2026-11-29T14:20:26+03:30"
+    },
+    {
+      "id": "T-402",
+      "title": "پیاده‌سازی موتور برنامه‌ریزی معامله و محیط شبیه‌سازی (Paper Trading)",
+      "description": "تبدیل خروجی سهم منتخب + تاییدیه ماژول ریسک به برنامه دقیق ورود/خروج پلکانی و تست کامل آن در محیط Paper Trading پیش از هر معامله واقعی.",
+      "phase_id": "P4",
+      "module": "Trade Planning",
+      "priority": "P0",
+      "status": "backlog",
+      "risk_level": "medium",
+      "dependencies": [
+        "T-303",
+        "T-401"
+      ],
+      "acceptance_criteria": "تولید برنامه کامل معامله و ثبت عملکرد شبیه‌سازی در دیتابیس.",
+      "controller_notes": "",
+      "approval_status": "not_requested",
+      "created_at": "2026-11-29T14:20:26+03:30",
+      "updated_at": "2026-11-29T14:20:26+03:30"
+    },
+    {
+      "id": "T-403",
+      "title": "پیاده‌سازی سرویس گزارش‌دهی و هشدار لحظه‌ای (Realtime Alerts)",
+      "description": "ارسال گزارش فوری پس از هر اجرا، سیگنال، خطای داده یا هشدار ریسک از طریق کانال تاییدشده در T-104.",
+      "phase_id": "P4",
+      "module": "Realtime Reporting",
+      "priority": "P0",
+      "status": "backlog",
+      "risk_level": "low",
+      "dependencies": [
+        "T-104",
+        "T-402"
+      ],
+      "acceptance_criteria": "ارسال موفق و قابل راستی‌آزمایی اعلان Realtime در کمتر از چند ثانیه پس از وقوع رویداد.",
+      "controller_notes": "",
+      "approval_status": "not_requested",
+      "created_at": "2026-11-29T14:20:26+03:30",
+      "updated_at": "2026-11-29T14:20:26+03:30"
+    },
+    {
+      "id": "T-501",
+      "title": "ماژول تجمیع، فیلتر و اعتبارسنجی اخبار (تشخیص خبر معتبر از ناصحیح)",
+      "description": "جمع‌آوری اخبار از منابع معتبر و شبکه‌های خبری، امتیازدهی اعتبار منبع، تطبیق متقابل با کدال و جداسازی شایعه از خبر موثق.",
+      "phase_id": "P5",
+      "module": "News Intelligence",
+      "priority": "P1",
+      "status": "backlog",
+      "risk_level": "high",
+      "dependencies": [
+        "T-103"
+      ],
+      "acceptance_criteria": "نمایش هر خبر همراه با منبع، سطح اعتبار، دلیل فیلتر و ارتباط با نماد/صنعت.",
+      "controller_notes": "",
+      "approval_status": "not_requested",
+      "created_at": "2026-11-29T14:20:26+03:30",
+      "updated_at": "2026-11-29T14:20:26+03:30"
+    },
+    {
+      "id": "T-502",
+      "title": "ماژول رصد تصمیم‌های کلان اقتصادی دولت و ارگان‌ها",
+      "description": "ثبت ساختاریافته نرخ ارز، نرخ بهره، تعرفه‌ها، قیمت‌گذاری دستوری و مصوبات دولتی و نگاشت اثر آن‌ها روی حاشیه سود صنایع.",
+      "phase_id": "P5",
+      "module": "Domestic Macro",
+      "priority": "P1",
+      "status": "backlog",
+      "risk_level": "medium",
+      "dependencies": [
+        "T-103",
+        "T-501"
+      ],
+      "acceptance_criteria": "امکان شبیه‌سازی حساسیت سود شرکت‌ها نسبت به تغییر متغیر کلان در Python.",
+      "controller_notes": "",
+      "approval_status": "not_requested",
+      "created_at": "2026-11-29T14:20:26+03:30",
+      "updated_at": "2026-11-29T14:20:26+03:30"
+    },
+    {
+      "id": "T-503",
+      "title": "ماژول تحلیل اثرات اخبار و متغیرهای جهانی",
+      "description": "رصد قیمت جهانی کامودیتی‌ها، شاخص دلار و رویدادهای ژئوپلیتیک و اتصال اثر آن‌ها به شرکت‌های صادرات‌محور و وابسته.",
+      "phase_id": "P5",
+      "module": "Global Macro",
+      "priority": "P2",
+      "status": "backlog",
+      "risk_level": "medium",
+      "dependencies": [
+        "T-502"
+      ],
+      "acceptance_criteria": "ثبت داده‌های جهانی در دیتابیس و نمایش کانال انتقال اثر روی سهام منتخب.",
+      "controller_notes": "",
+      "approval_status": "not_requested",
+      "created_at": "2026-11-29T14:20:26+03:30",
+      "updated_at": "2026-11-29T14:20:26+03:30"
+    },
+    {
+      "id": "T-601",
+      "title": "امکان‌سنجی فنی، قانونی و امنیتی اجرای سفارش در کارگزاری مفید",
+      "description": "ارزیابی دسترسی به API رسمی معاملاتی مفید، تحلیل ریسک‌ها و محدودیت‌های سفارش سرخطی و رعایت کامل سیاست عدم دور زدن CAPTCHA و کنترل‌های امنیتی.",
+      "phase_id": "P6",
+      "module": "Broker Execution",
+      "priority": "P1",
+      "status": "backlog",
+      "risk_level": "critical",
+      "dependencies": [
+        "T-102",
+        "T-402"
+      ],
+      "acceptance_criteria": "سند تصمیم معماری (ADR) تاییدشده توسط کنترل‌گر درباره دامنه مجاز و امن اجرای خودکار.",
+      "controller_notes": "بسیار پرریسک: بدون تست Paper Trading و تایید صریح کنترل‌گر، اتصال به پول واقعی انجام نمی‌شود.",
+      "approval_status": "not_requested",
+      "created_at": "2026-11-29T14:20:26+03:30",
+      "updated_at": "2026-11-29T14:20:26+03:30"
+    },
+    {
+      "id": "T-602",
+      "title": "پیاده‌سازی کنترل‌های ایمنی اجرا، Kill-Switch و گزارش Realtime معاملات",
+      "description": "طراحی کلید توقف اضطراری (Kill-Switch)، سقف روزانه سخت‌گیرانه، ثبت کامل Audit Log و ارسال گزارش فوری Realtime بلافاصله پس از هر اقدام معاملاتی.",
+      "phase_id": "P6",
+      "module": "Execution Safety",
+      "priority": "P2",
+      "status": "backlog",
+      "risk_level": "critical",
+      "dependencies": [
+        "T-403",
+        "T-601"
+      ],
+      "acceptance_criteria": "تست موفق سناریوهای خطا، توقف اضطراری و تایید ارسال گزارش لحظه‌ای.",
+      "controller_notes": "",
+      "approval_status": "not_requested",
+      "created_at": "2026-11-29T14:20:26+03:30",
+      "updated_at": "2026-11-29T14:20:26+03:30"
+    }
+  ]
+}
