@@ -34,7 +34,12 @@ investment-antigravity/
 python -m apps.pm_hub.server
 ```
 سپس در مرورگر آدرس زیر را باز کنید:
-`http://127.0.0.1:8765`
+`http://127.0.0.1:8795`
+
+در صورت نیاز به پورت دلخواه دیگر:
+```powershell
+python -m apps.pm_hub.server --port 8899
+```
 
 ## اجرای تست‌های خودکار
 ```powershell

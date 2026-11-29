@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import mimetypes
 import os
@@ -121,7 +122,7 @@ def dispatch_request(
 
 def create_server(
     host: str = "127.0.0.1",
-    port: int = 8765,
+    port: int = 8795,
     db_path: Path = DEFAULT_DB_PATH,
     snapshot_path: Path | None = DEFAULT_SNAPSHOT_PATH,
 ) -> ThreadingHTTPServer:
@@ -161,10 +162,13 @@ def create_server(
 
 
 def main() -> None:
-    host = os.environ.get("PM_HUB_HOST", "127.0.0.1")
-    port = int(os.environ.get("PM_HUB_PORT", "8765"))
-    server = create_server(host=host, port=port)
-    print(f"PM Hub running at http://{host}:{port}", flush=True)
+    parser = argparse.ArgumentParser(description="Run the investment-antigravity PM Hub local server.")
+    parser.add_argument("--host", default=os.environ.get("PM_HUB_HOST", "127.0.0.1"))
+    parser.add_argument("--port", type=int, default=int(os.environ.get("PM_HUB_PORT", "8795")))
+    args = parser.parse_args()
+
+    server = create_server(host=args.host, port=args.port)
+    print(f"PM Hub running at http://{args.host}:{args.port}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
